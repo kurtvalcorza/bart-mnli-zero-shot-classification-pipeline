@@ -83,7 +83,7 @@ Before changing the registry status from `Candidate` to `Release-grade`:
    `EPOCHS = 2`, `LEARNING_RATE = 2e-5`, `BATCH_SIZE = 16`, `TRAINABLE_DECODER_LAYERS = 2`);
 4. verify that Section 1 reports `NOTEBOOK_SOURCE.repository_revision` equal to the revision recorded in
    `metadata.dimer.generated_from` and that the installed core package versions equal the inline `PINS`
-   (= `pyproject.toml`): `torch==2.14.0`, `transformers==4.57.6`, `tokenizers==0.22.2`, `huggingface-hub==0.36.2`,
+   (= `pyproject.toml`): `torch==2.14.0`, `transformers==5.20.2`, `tokenizers==0.23.3`, `huggingface-hub==1.32.0`,
    `safetensors==0.8.0`, `numpy==2.5.3`. Since 2026-09-27 Section 1 installs the pins into a separate `uv`
    environment (`dimer_isolated_env/`) and routes every later code cell to one persistent Python process in it, so
    no restart is expected; since the 2026-10-03 review fixes that environment uses a managed CPython 3.12.12 and the
