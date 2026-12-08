@@ -7,7 +7,7 @@
 - Local snapshot: `weights/bart-large-mnli/` with `dimer-base-manifest.json` (7 files, per-file bytes + SHA-256, `totalBytes` 1632153123); the Git repository does not vendor the checkpoint.
 - Load-time check: `stage_missing_files()` then `verify_snapshot()` in `src/bart_zero_shot_classification_pipeline/pipeline.py` — the first refuses a manifest naming another model or revision and fetches only missing manifest entries when `allow_download=True`; the second re-hashes every manifest entry and refuses on any mismatch. Both run before `torch`/`transformers` are imported.
 - DIMER hosting: MIT permits use, modification, distribution and commercial use provided the licence and copyright notice accompany copies; DIMER may mirror the pinned checkpoint in its model store under the upstream license with that notice.
-- Loader trust boundary: `transformers==4.57.6` built-in `BartForSequenceClassification` + `AutoTokenizer`, `trust_remote_code=False`, `local_files_only=True` from the snapshot directory. Hub download is opt-in and pinned to the revision above.
+- Loader trust boundary: `transformers==5.20.2` built-in `BartForSequenceClassification` + `AutoTokenizer`, `trust_remote_code=False`, `local_files_only=True` from the snapshot directory. Hub download is opt-in and pinned to the revision above.
 
 ## Adaptation corpus (not redistributed)
 
